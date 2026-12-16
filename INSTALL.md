@@ -14,7 +14,7 @@
 核对 ZIP 的 SHA-256 是 1426c90d5441150f674a75791e02f35faa1da9daa44d16df09bcc93502238fd7，不一致就停止。
 将用户级技能目录设为 ~/.agents/skills/。如果已经存在 spine-character-animation 文件夹，保留原件，告诉我现有路径和版本差异，不要覆盖。
 将 ZIP 中整个 spine-character-animation 文件夹解压到技能目录，保留原有结构。
-确认 SKILL.md 位于技能目录第一层。查看 node --version，在技能目录运行 node scripts/spine_compat_test.js，告诉我安装路径和测试结果。不要改我的项目文件。
+确认入口为 <技能目录>/spine-character-animation/SKILL.md，避免重复嵌套。查看 node --version，进入 spine-character-animation 文件夹运行 node scripts/spine_compat_test.js，告诉我安装路径和测试结果。不要改我的项目文件。
 ```
 
 ### 用 `/` 选择技能
@@ -38,7 +38,7 @@ $spine-character-animation 用当前目录已分层的 art.psd 制作 160 帧循
 使用 DeepSeek Harness 的共享技能目录，默认是 ~/.agents/skills/。如果设置了 DSH_AGENTS_HOME，请使用该目录下的 skills/。
 先检查是否已有同名技能。如果有，请保留原件，列出实际路径和版本差异，不要重复安装或覆盖。
 将 ZIP 中整个 spine-character-animation 文件夹解压到技能目录，保留原有结构。
-确认 SKILL.md 位于技能目录第一层。查看 node --version，在技能目录运行 node scripts/spine_compat_test.js，告诉我安装路径和测试结果。不要改我的项目文件。
+确认入口为 <技能目录>/spine-character-animation/SKILL.md，避免重复嵌套。查看 node --version，进入 spine-character-animation 文件夹运行 node scripts/spine_compat_test.js，告诉我安装路径和测试结果。不要改我的项目文件。
 ```
 
 ### 用 `/` 直接调用

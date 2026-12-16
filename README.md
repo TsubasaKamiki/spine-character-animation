@@ -12,7 +12,7 @@
 
 ## 在 Spine 里看动画
 
-点击封面打开 MP4。本段为 Spine 4.2.43 编辑器实录，1920 × 1080，30 fps，时长 19.6 秒。镜头固定，第二次眨眼放慢到四分之一速度，方便对照下方时间线的关键帧。
+点击封面下载 MP4，打开后可全屏查看权重与时间线。本段为 Spine 4.2.43 编辑器实录，1920 × 1080，30 fps，时长 19.6 秒。镜头固定，第二次眨眼放慢到四分之一速度，方便对照下方时间线的关键帧。
 
 [圣诞树与围巾 · 4.64 MB](https://raw.githubusercontent.com/TsubasaKamiki/spine-character-animation/main/media/winter.mp4)
 
