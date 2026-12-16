@@ -2,25 +2,37 @@
 
 作者：miko.wu
 
-将**已经分好图层的 PSD** 交给 AI 助手，直接制作 Spine 角色动画。技能沿用画布坐标、图层顺序和现有部件，原 PSD 保持不变。
+把**已分层的 PSD** 或已有的 **Spine JSON** 交给助手，用自己的话描述角色怎么动。除了循环待机，也可以做一次挥手、连续点头、鞠躬致意，或让角色举起手中的道具。
+
+> 用 art.psd 做一段 3 秒的招手动画。角色先抬起右手，轻快地挥两下，再点一下头，慢慢放下手。双脚始终踩稳，只播放一次。
 
 - **建骨与绑定**　从 PSD / PSB 导出可见图层及坐标，建立骨骼、网格和权重。
-- **制作动画**　生成呼吸、眨眼、头部摆动和飘带跟随。转面视差和软体回弹按需启用。
+- **制作动画**　按动作顺序安排骨骼关键帧，配合眨眼、头发和衣摆跟随。可按需加入转面视差和软体回弹。
 - **检查结果**　查看骨骼树，复核平移首尾键、飘带错帧、脚底滑动和网格覆盖。也可以直接检查或修改已有 Spine JSON。
 
-[下载技能 ZIP](https://github.com/TsubasaKamiki/spine-character-animation/releases/download/v1.0.0/spine-character-animation.zip)　·　[复制给 Codex 安装](INSTALL.md#codex)　·　[复制给 DeepSeek Harness 安装](INSTALL.md#deepseek-harness)
+[下载技能 ZIP](https://github.com/TsubasaKamiki/spine-character-animation/releases/download/v1.0.1/spine-character-animation.zip)　·　[复制给 Codex 安装](INSTALL.md#codex)　·　[复制给 DeepSeek Harness 安装](INSTALL.md#deepseek-harness)
+
+## 用一句话描述动作
+
+可以先说动作，再补充**速度、次数和最后停在哪个姿势**。不用知道骨骼名称，也不用逐帧指定时间。
+
+| 想要的效果 | 可以直接这样说 |
+| --- | --- |
+| 单次表演 | 让角色轻轻鞠躬，低头停半秒，再慢慢直起身。头发晚一点回落，动作结束后保持站姿。 |
+| 道具互动 | 角色把手里的杯子举到嘴边，停一下，放回胸前。手指握住杯柄，杯子跟着手走。 |
+| 循环动作 | 让角色每 4 秒挥一次手，手放下后停一拍。袖口稍晚跟上，循环衔接要自然。 |
+
+还能接着修改上一版，例如“保留挥手的节奏，只把点头幅度减半”。可做的幅度取决于现有图层、关节和遮挡范围。
 
 ## 在 Spine 里看动画
 
-点击封面下载 MP4，打开后可全屏查看权重与时间线。本段为 Spine 4.2.43 编辑器实录，1920 × 1080，30 fps，时长 19.6 秒。镜头固定，第二次眨眼放慢到四分之一速度，方便对照下方时间线的关键帧。
+[![圣诞角色的围巾骨骼、蒙皮权重与时间线](media/winter.jpg)](https://raw.githubusercontent.com/TsubasaKamiki/spine-character-animation/main/media/winter.mp4)
 
-[圣诞树与围巾 · 4.64 MB](https://raw.githubusercontent.com/TsubasaKamiki/spine-character-animation/main/media/winter.mp4)
+[下载圣诞角色实录 · MP4 · 4.64 MB](https://raw.githubusercontent.com/TsubasaKamiki/spine-character-animation/main/media/winter.mp4)　1920 × 1080，30 fps，19.6 秒。
 
-[![围巾骨骼、蒙皮权重与关键帧](media/winter.jpg)](https://raw.githubusercontent.com/TsubasaKamiki/spine-character-animation/main/media/winter.mp4)
+这段 Spine 4.2.43 录屏演示循环待机。**00:03** 看围巾骨骼，**00:06.8** 看长发蒙皮，**00:10.6** 对照眼睛开合与时间线关键帧。彩色饼图显示各根骨骼对顶点的影响比例。第二次眨眼放慢至四分之一速度。
 
-**00:03** 围巾蒙皮　**00:06.8** 长发权重　**00:10.6** 人物眨眼与附件切换
-
-彩色饼图表示每个顶点受不同骨骼影响的比例。视频展示已有工程，角色原画和工程文件未随技能分发。
+录屏展示已有工程，安装包不含角色原画和工程文件。
 
 ## 安装
 
@@ -40,9 +52,9 @@
 
 在项目里打开新会话，附上分层 PSD，告诉助手你想要的动作。
 
-> 用 $spine-character-animation 读取 art.psd 现有图层，做一段 160 帧循环待机。角色自然呼吸，头发稍晚跟随，脚底保持固定。用 Spine 4.2.43、30 fps，输出到 out，保留源文件。
+> 用 $spine-character-animation 读取 art.psd 现有图层，做一段 2 秒的点头动作，命名为 nod。先轻轻抬头，再快速点一下头，最后缓慢回正。只做一次。用 Spine 4.2.43、30 fps，保留源文件，把动画和预览输出到新目录 out。
 
-助手会从现有图层建骨和蒙皮，再生成动画与预览。查看 `out/idle.json`、配套贴图和 `out/review_sheet.png`。其他动作可在指令里指定。
+助手会从现有图层建骨和蒙皮，再生成动画与预览。查看 `out/nod.json`、配套贴图和 `out/review_sheet.png`。在播放器中关闭循环即可只播放一次。
 
 直接使用命令行时，在技能目录运行下面的命令，将 `art.psd` 换成实际文件路径。
 
@@ -53,6 +65,17 @@ node scripts/psd_layers.js art.psd --rig-input out --sheet out/parts
 这一步会写出 `out/layers.json`、`out/images/` 和图层总览。接着按[技能入口](SKILL.md)校准定位点、绑定并生成动画。重新导出时请选择新的目录，避免覆盖已校准的清单。
 
 支持 8 位 RGB 和灰度 PSD / PSB 的未压缩或 RLE 像素层。半透明组内的部件重叠、复杂蒙版、剪贴和混合效果需对照原画复核。普通制作流程只需要分层 PSD 和 Node.js。
+
+## 用示例骨架单独做一次点头
+
+没有 PSD 时，可以在技能目录用 Node.js 运行下面两条命令。它们会生成一个名为 `nod` 的独立动作，并输出骨骼运动数据。
+
+```sh
+node scripts/spine_gen_secondary.js examples/rig.json out/demo/nod.json --anim nod --frames 60 --fps 30 --beat head at=5 len=45 rot=-10
+node scripts/spine_render.js out/demo/nod.json x --motion --anim nod
+```
+
+这段 2 秒的头骨旋转只点一次，先反向预备，再低头、回正。示例骨架没有贴图。换成自己的角色时，先按角色朝向校准旋转方向，正脸点头还可配合面部控制骨。
 
 ## 用示例骨架制作待机
 
