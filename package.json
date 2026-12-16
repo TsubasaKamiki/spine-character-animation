@@ -1,0 +1,9 @@
+{
+  "name": "spine-character-animation",
+  "author": "miko.wu",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node scripts/spine_compat_test.js"
+  },
+  "license": "MIT"
+}

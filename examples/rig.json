@@ -1,0 +1,20 @@
+{
+  "skeleton": { "spine": "4.2.43", "fps": 30, "x": -120, "y": 0, "width": 240, "height": 600 },
+  "bones": [
+    { "name": "root" },
+    { "name": "Main", "parent": "root" },
+    { "name": "ground", "parent": "Main" },
+    { "name": "hip", "parent": "Main", "y": 275, "rotation": 90, "length": 92 },
+    { "name": "chest", "parent": "hip", "x": 92, "length": 100 },
+    { "name": "head", "parent": "chest", "x": 100, "length": 66 },
+    { "name": "ear_l", "parent": "head", "x": 34, "y": -32 },
+    { "name": "ear_r", "parent": "head", "x": 34, "y": 32 },
+    { "name": "nose", "parent": "head", "x": 29 },
+    { "name": "ribbon_01", "parent": "chest", "x": 88, "y": -24, "rotation": -165, "length": 52 },
+    { "name": "ribbon_02", "parent": "ribbon_01", "x": 52, "length": 48 },
+    { "name": "ribbon_03", "parent": "ribbon_02", "x": 48, "length": 45 }
+  ],
+  "slots": [],
+  "skins": [],
+  "animations": {}
+}

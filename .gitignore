@@ -1,0 +1,14 @@
+/out/
+/progress.md
+*.psd
+*.psb
+*.spine
+*.skel
+*.atlas
+*.zip
+*.log
+node_modules/
+.env
+.env.*
+.DS_Store
+Thumbs.db
